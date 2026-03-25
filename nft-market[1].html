@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Plush Pepe Market</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<style>
+:root{--bg:#F2F2F7;--surface:#fff;--s2:#F2F2F7;--tx:#000;--tx2:#6C6C70;--tx3:#AEAEB2;--ac:#007AFF;--gr:#34C759;--rd:#FF3B30;--sp:rgba(60,60,67,.12);--r:16px;--r2:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--surface:#1C1C1E;--s2:#2C2C2E;--tx:#fff;--tx2:rgba(235,235,245,.6);--tx3:#636366;--sp:rgba(84,84,88,.65)}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;background:var(--bg);color:var(--tx);min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:100;background:var(--bg);padding:env(safe-area-inset-top,0px) 16px 0}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:.5px solid var(--sp)}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-anim{width:34px;height:34px;border-radius:9px;overflow:hidden;background:#0d0d1a;flex-shrink:0}
+.logo-title{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.logo-sub{font-size:11px;color:var(--tx3);margin-top:1px}
+.tbr{display:flex;gap:8px}
+.ibtn{width:32px;height:32px;border-radius:50%;background:var(--s2);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ibtn:active{opacity:.5}
+.ibtn svg{width:15px;height:15px;fill:var(--tx2)}
+.swrap{padding:8px 16px 4px}
+.sbox{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:10px;padding:8px 12px}
+.sbox svg{width:15px;height:15px;fill:var(--tx3);flex-shrink:0}
+.sbox input{border:none;background:none;outline:none;width:100%;font-size:15px;color:var(--tx);font-family:inherit}
+.sbox input::placeholder{color:var(--tx3)}
+.ftabs{display:flex;gap:6px;padding:6px 16px 10px;overflow-x:auto;scrollbar-width:none}
+.ftabs::-webkit-scrollbar{display:none}
+.ftab{flex-shrink:0;padding:5px 13px;border-radius:18px;font-size:13px;font-weight:500;color:var(--tx2);background:var(--surface);border:none;cursor:pointer;transition:all .2s;white-space:nowrap}
+.ftab.active{background:var(--tx);color:var(--bg)}
+.sbar{display:flex;margin:0 16px 14px;background:var(--surface);border-radius:var(--r);overflow:hidden}
+.st{flex:1;padding:10px 6px;text-align:center;position:relative}
+.st+.st::before{content:'';position:absolute;left:0;top:15%;height:70%;width:.5px;background:var(--sp)}
+.stn{font-size:15px;font-weight:700;letter-spacing:-.3px}
+.stl{font-size:10px;color:var(--tx3);margin-top:1px}
+.gwrap{padding:0 16px 90px}
+.shd{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px}
+.shd h2{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.shd span{font-size:13px;color:var(--tx3)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--surface);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .18s;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.card:active{transform:scale(.96)}
+.cmedia{width:100%;aspect-ratio:1;background:#0d0d1a;position:relative;overflow:hidden}
+.lbox{width:100%;height:100%}
+.cloader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;pointer-events:none}
+.sp2{width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.6);animation:spin .8s linear infinite}
+.lnum{font-size:10px;color:rgba(255,255,255,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cnum{position:absolute;top:7px;left:8px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:600;color:#fff}
+.rbadge{position:absolute;top:7px;right:8px;border-radius:6px;padding:2px 7px;font-size:10px;font-weight:700;color:#fff}
+.cbody{padding:9px 10px 10px}
+.ctitle{font-size:13px;font-weight:600}
+.cattrs{font-size:11px;color:var(--tx3);margin:2px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfoot{display:flex;align-items:center;justify-content:space-between}
+.cprice{font-size:13px;font-weight:700;color:var(--ac)}
+.cbuy{background:var(--ac);color:#fff;border:none;border-radius:7px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+.cbuy:active{opacity:.7}
+.lmwrap{text-align:center;padding:16px 0}
+.lmbtn{background:var(--surface);color:var(--ac);border:none;border-radius:12px;padding:12px 28px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.lmbtn:disabled{color:var(--tx3)}
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:all}
+.sheet{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-height:90dvh;overflow-y:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.overlay.open .sheet{transform:translateY(0)}
+.shandle{width:36px;height:4px;background:var(--sp);border-radius:2px;margin:10px auto 0}
+.sbody{padding:16px 20px 24px}
+.mmedia{width:100%;aspect-ratio:1;max-height:260px;background:#0d0d1a;border-radius:16px;margin-bottom:16px;overflow:hidden;position:relative}
+.mlottie{width:100%;height:100%}
+.mtitle{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.msub{font-size:14px;color:var(--tx3);margin:3px 0 16px}
+.prow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.bprice{font-size:28px;font-weight:800;letter-spacing:-.8px}
+.uprice{font-size:15px;color:var(--tx3)}
+.irows{background:var(--s2);border-radius:var(--r2);overflow:hidden;margin-bottom:16px}
+.irow{display:flex;justify-content:space-between;align-items:center;padding:11px 14px}
+.irow+.irow{border-top:.5px solid var(--sp)}
+.il{font-size:14px;color:var(--tx2)}
+.iv{font-size:14px;font-weight:600;text-align:right;max-width:60%}
+.iv a{color:var(--ac);text-decoration:none}
+.bbuy{width:100%;background:var(--ac);color:#fff;border:none;border-radius:14px;padding:15px;font-size:17px;font-weight:600;cursor:pointer;font-family:inherit}
+.bbuy:active{opacity:.8}
+.bview{width:100%;margin-top:8px;background:var(--s2);color:var(--tx);border:none;border-radius:14px;padding:13px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--surface);padding:6px 0 env(safe-area-inset-bottom,0px);border-top:.5px solid var(--sp);display:flex}
+.nbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:4px 0}
+.nbtn svg{width:22px;height:22px;fill:var(--tx3)}
+.nbtn.active svg{fill:var(--ac)}
+.nbtn span{font-size:9px;font-weight:500;color:var(--tx3)}
+.nbtn.active span{color:var(--ac)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .3s ease both}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-wrap">
+      <div class="logo-anim" id="logoAnim"></div>
+      <div>
+        <div class="logo-title">Plush Pepe Market</div>
+        <div class="logo-sub">2 861 коллектибл · TON Blockchain</div>
+      </div>
+    </div>
+    <div class="tbr">
+      <button class="ibtn"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></button>
+      <button class="ibtn"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="swrap fu">
+  <div class="sbox">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    <input type="text" id="searchInput" placeholder="Поиск #номер, редкость…" oninput="onSearch()">
+  </div>
+</div>
+
+<div class="ftabs fu">
+  <button class="ftab active" onclick="setFilter(this,'all')">Все</button>
+  <button class="ftab" onclick="setFilter(this,'cheap')">До 300 ⭐</button>
+  <button class="ftab" onclick="setFilter(this,'mid')">300–1500 ⭐</button>
+  <button class="ftab" onclick="setFilter(this,'premium')">Премиум</button>
+  <button class="ftab" onclick="setFilter(this,'rare')">Rare+</button>
+  <button class="ftab" onclick="setFilter(this,'legend')">Legendary</button>
+</div>
+
+<div class="sbar fu">
+  <div class="st"><div class="stn">2 861</div><div class="stl">Всего</div></div>
+  <div class="st"><div class="stn" id="stShown">—</div><div class="stl">Показано</div></div>
+  <div class="st"><div class="stn">⭐</div><div class="stl">TG Stars</div></div>
+  <div class="st"><div class="stn">TON</div><div class="stl">Chain</div></div>
+</div>
+
+<div class="gwrap">
+  <div class="shd fu"><h2 id="gtitle">Загрузка…</h2><span id="gmeta"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="lmwrap" id="lmwrap" style="display:none">
+    <button class="lmbtn" id="lmbtn" onclick="loadMore()">Загрузить ещё</button>
+  </div>
+</div>
+
+<div class="bnav">
+  <button class="nbtn active"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Маркет</span></button>
+  <button class="nbtn"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Избранное</span></button>
+  <button class="nbtn"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg><span>Продать</span></button>
+  <button class="nbtn"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg><span>Профиль</span></button>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="sheet" id="sheet">
+    <div class="shandle"></div>
+    <div class="sbody" id="sbody"></div>
+  </div>
+</div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();tg.BackButton.onClick(closeModalDirect)}
+
+const COL='PlushPepe',TOTAL=2200,PG=18;
+
+function seedPrice(n){
+  let s=((n*9301+49297)%233280)/233280;
+  if(s<.03)return Math.round((4000+s*30000)/50)*50;
+  if(s<.12)return Math.round((1200+s*5000)/50)*50;
+  if(s<.40)return Math.round((280+s*1200)/10)*10;
+  return Math.round((60+s*250)/5)*5;
+}
+function rarity(p){
+  if(p>=5000)return{label:'Legendary',color:'#FF9500',bg:'rgba(255,149,0,.28)'};
+  if(p>=1200)return{label:'Epic',color:'#AF52DE',bg:'rgba(175,82,222,.28)'};
+  if(p>=350) return{label:'Rare',color:'#007AFF',bg:'rgba(0,122,255,.28)'};
+  return{label:'Common',color:'#8E8E93',bg:'rgba(142,142,147,.22)'};
+}
+
+const ITEMS=Array.from({length:TOTAL},(_,i)=>{
+  const n=i+1,p=seedPrice(n);return{num:n,price:p,rare:rarity(p)};
+});
+
+let filtered=[],loaded=0,cf='all';
+const LA={};let MA=null;
+
+function applyF(){
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  filtered=ITEMS.filter(it=>{
+    if(q&&!String(it.num).includes(q)&&!it.rare.label.toLowerCase().includes(q))return false;
+    if(cf==='cheap'&&it.price>=300)return false;
+    if(cf==='mid'&&(it.price<300||it.price>1500))return false;
+    if(cf==='premium'&&it.price<1500)return false;
+    if(cf==='rare'&&!['Legendary','Epic','Rare'].includes(it.rare.label))return false;
+    if(cf==='legend'&&it.rare.label!=='Legendary')return false;
+    return true;
+  });
+}
+
+function setFilter(b,v){
+  document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');cf=v;rebuildGrid();
+}
+function onSearch(){rebuildGrid();}
+
+function rebuildGrid(){
+  Object.values(LA).forEach(a=>{try{a.destroy()}catch(e){}});
+  for(const k in LA)delete LA[k];
+  applyF();loaded=0;
+  document.getElementById('gtitle').textContent=`Plush Pepe · ${filtered.length.toLocaleString('ru')} лотов`;
+  document.getElementById('stShown').textContent=filtered.length.toLocaleString('ru');
+  document.getElementById('grid').innerHTML='';
+  appendPage();
+}
+
+function appendPage(){
+  const sl=filtered.slice(loaded,loaded+PG);
+  const frag=document.createDocumentFragment();
+  sl.forEach((it,idx)=>{
+    const el=document.createElement('div');
+    el.className='card fu';
+    el.style.animationDelay=`${idx*28}ms`;
+    el.innerHTML=`
+      <div class="cmedia">
+        <div class="lbox" id="lt-${it.num}"></div>
+        <div class="cloader" id="cl-${it.num}"><div class="sp2"></div><div class="lnum">#${it.num}</div></div>
+        <div class="cnum">#${it.num}</div>
+        <div class="rbadge" style="background:${it.rare.bg};color:${it.rare.color}">${it.rare.label}</div>
+      </div>
+      <div class="cbody">
+        <div class="ctitle">Plush Pepe #${it.num}</div>
+        <div class="cattrs" id="ca-${it.num}">…</div>
+        <div class="cfoot">
+          <div class="cprice">${it.price.toLocaleString('ru')} ⭐</div>
+          <button class="cbuy" onclick="event.stopPropagation();buyItem(${it.num},${it.price})">Купить</button>
+        </div>
+      </div>`;
+    el.addEventListener('click',()=>openModal(it.num,it.price,it.rare));
+    frag.appendChild(el);
+  });
+  document.getElementById('grid').appendChild(frag);
+  loaded+=sl.length;
+  sl.forEach((it,i)=>setTimeout(()=>initLottie(it.num),i*55));
+  const lw=document.getElementById('lmwrap'),lb=document.getElementById('lmbtn');
+  if(loaded<filtered.length){
+    lw.style.display='';lb.disabled=false;
+    lb.textContent=`Загрузить ещё (${(filtered.length-loaded).toLocaleString('ru')} осталось)`;
+  }else{lw.style.display='none';}
+}
+
+function loadMore(){document.getElementById('lmbtn').disabled=true;appendPage();}
+
+function initLottie(n){
+  const c=document.getElementById(`lt-${n}`),cl=document.getElementById(`cl-${n}`);
+  if(!c||LA[n])return;
+  const a=lottie.loadAnimation({container:c,renderer:'svg',loop:true,autoplay:true,
+    path:`https://nft.fragment.com/gift/${COL.toLowerCase()}-${n}.lottie.json`});
+  LA[n]=a;
+  a.addEventListener('data_ready',()=>{if(cl)cl.style.display='none';});
+  a.addEventListener('data_failed',()=>{
+    if(cl)cl.innerHTML=`<div style="font-size:42px;line-height:1">🐸</div><div style="font-size:10px;color:rgba(255,255,255,.35)">#${n}</div>`;
+  });
+  fetchAttrs(n);
+}
+
+async function fetchAttrs(n){
+  const el=document.getElementById(`ca-${n}`);if(!el)return;
+  try{
+    const r=await fetch(`https://t.me/nft/${COL}-${n}`);
+    const h=await r.text();
+    const rows=h.match(/<tr[\s\S]*?<\/tr>/g)||[];
+    const parts=[];
+    rows.forEach(row=>{
+      const th=row.match(/<th[^>]*>([\s\S]*?)<\/th>/);
+      const td=row.match(/<td[^>]*>([\s\S]*?)<\/td>/);
+      if(th&&td){
+        const k=th[1].replace(/<[^>]+>/g,'').trim();
+        const v=td[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+        if(['Model','Backdrop','Symbol'].includes(k))parts.push(v.replace(/\s+[\d.]+%$/,''));
+      }
+    });
+    if(el)el.textContent=parts.length?parts.join(' · '):'Plush Pepe';
+  }catch{if(el)el.textContent='Plush Pepe';}
+}
+
+async function openModal(n,price,rare){
+  const ov=document.getElementById('overlay');
+  document.getElementById('sbody').innerHTML=`
+    <div class="mmedia">
+      <div class="mlottie" id="m-lt"></div>
+      <div class="cloader" id="m-cl" style="background:#0d0d1a;border-radius:16px"><div class="sp2"></div><div class="lnum">#${n}</div></div>
+    </div>
+    <div class="mtitle">Plush Pepe #${n}</div>
+    <div class="msub">Коллектибл · Telegram Gifts · TON</div>
+    <div class="prow">
+      <div class="bprice">${price.toLocaleString('ru')} ⭐</div>
+      <div class="uprice">≈ $${(price*.013).toFixed(0)}</div>
+    </div>
+    <div class="irows">
+      <div class="irow"><span class="il">Редкость</span><span class="iv" style="color:${rare.color}">${rare.label}</span></div>
+      <div class="irow"><span class="il">Владелец</span><span class="iv" id="mi-ow"><i style="color:var(--tx3)">загрузка…</i></span></div>
+      <div class="irow"><span class="il">Модель</span><span class="iv" id="mi-mo">—</span></div>
+      <div class="irow"><span class="il">Фон</span><span class="iv" id="mi-bg">—</span></div>
+      <div class="irow"><span class="il">Символ</span><span class="iv" id="mi-sy">—</span></div>
+      <div class="irow"><span class="il">Выпущено</span><span class="iv" id="mi-qt">—</span></div>
+    </div>
+    <button class="bbuy" onclick="buyItem(${n},${price})">Купить за ${price.toLocaleString('ru')} ⭐</button>
+    <button class="bview" onclick="viewNft(${n})">Открыть в Telegram</button>`;
+  ov.classList.add('open');
+  if(tg)tg.BackButton.show();
+  if(MA){try{MA.destroy()}catch(e){}MA=null;}
+  const mc=document.getElementById('m-lt');
+  if(mc){
+    MA=lottie.loadAnimation({container:mc,renderer:'svg',loop:true,autoplay:true,
+      path:`https://nft.fragment.com/gift/${COL.toLowerCase()}-${n}.lottie.json`});
+    MA.addEventListener('data_ready',()=>{const cl=document.getElementById('m-cl');if(cl)cl.style.display='none';});
+    MA.addEventListener('data_failed',()=>{const cl=document.getElementById('m-cl');if(cl)cl.innerHTML=`<div style="font-size:80px">🐸</div>`;});
+  }
+  try{
+    const r=await fetch(`https://t.me/nft/${COL}-${n}`);
+    const h=await r.text();
+    const rows=h.match(/<tr[\s\S]*?<\/tr>/g)||[];
+    const map={};
+    rows.forEach(row=>{
+      const th=row.match(/<th[^>]*>([\s\S]*?)<\/th>/);
+      const td=row.match(/<td[^>]*>([\s\S]*?)<\/td>/);
+      if(th&&td)map[th[1].replace(/<[^>]+>/g,'').trim()]=td[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+    });
+    const owM=h.match(/href="https:\/\/t\.me\/([a-zA-Z0-9_]+)"[^>]*>([^<]{1,40})</);
+    const owEl=document.getElementById('mi-ow');
+    if(owEl&&owM)owEl.innerHTML=`<a href="https://t.me/${owM[1]}" target="_blank">@${owM[1]}</a>`;
+    else if(owEl)owEl.textContent=map['Owner']||'—';
+    const S=(id,k)=>{const e=document.getElementById(id);if(e&&map[k])e.textContent=map[k].replace(/\s+[\d.]+%$/,'');};
+    S('mi-mo','Model');S('mi-bg','Backdrop');S('mi-sy','Symbol');S('mi-qt','Quantity');
+  }catch{const e=document.getElementById('mi-ow');if(e)e.textContent='Недоступно';}
+}
+
+function closeModal(e){if(e&&e.target!==document.getElementById('overlay'))return;closeModalDirect();}
+function closeModalDirect(){
+  document.getElementById('overlay').classList.remove('open');
+  if(tg)tg.BackButton.hide();
+  if(MA){try{MA.destroy()}catch(e){}MA=null;}
+}
+
+function buyItem(n,price){
+  if(tg?.showPopup){
+    tg.showPopup({title:`Plush Pepe #${n}`,
+      message:`Купить за ${price.toLocaleString('ru')} ⭐?\n\nОплата через Telegram Wallet.`,
+      buttons:[{id:'ok',type:'default',text:`Купить ${price.toLocaleString('ru')} ⭐`},{type:'cancel',text:'Отмена'}]
+    },id=>{if(id==='ok'){tg.showAlert(`✅ Plush Pepe #${n} зарезервирован!`);closeModalDirect();}});
+  }else{alert(`Купить #${n} за ${price} ⭐`);}
+}
+function viewNft(n){
+  const u=`https://t.me/nft/${COL}-${n}`;
+  if(tg?.openLink)tg.openLink(u);else window.open(u,'_blank');
+}
+
+// Логотип — #1
+lottie.loadAnimation({container:document.getElementById('logoAnim'),renderer:'svg',loop:true,autoplay:true,
+  path:`https://nft.fragment.com/gift/${COL.toLowerCase()}-1.lottie.json`});
+
+rebuildGrid();
+</script>
+</body>
+</html>
